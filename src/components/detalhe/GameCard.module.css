@@ -1,0 +1,169 @@
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.card:hover {
+    color: var(--ink);
+}
+
+/* Link do nome: mesma aparência do texto de antes; o ::after cobre o card todo */
+.link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.link:hover {
+    color: inherit;
+}
+
+.link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+/* O contorno de foco aparece em volta do card, como quando o card era o link */
+.link:focus-visible {
+    outline: none;
+}
+
+.link:focus-visible::after {
+    outline: 3px dashed var(--yellow);
+    outline-offset: 3px;
+}
+
+.off {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+    padding: 6px 8px;
+    background: var(--red);
+    color: #ffffff;
+    border: 3px solid var(--navy);
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+}
+
+.name {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.plat {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.blurb {
+    margin: 4px 0 0;
+    font-size: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.price {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-pixel);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--red);
+}
+
+.old {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.go {
+    flex: none;
+    padding: 6px 8px;
+    background: var(--yellow);
+    color: var(--navy);
+    border: 3px solid var(--navy);
+    font-family: var(--font-pixel);
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+@media (max-width: 767px) {
+    .off {
+        top: 8px;
+        left: 8px;
+        padding: 4px 6px;
+        font-size: 8px;
+    }
+
+    .body {
+        padding: 10px;
+        gap: 4px;
+    }
+
+    .name {
+        font-size: 16px;
+    }
+
+    .price {
+        font-size: 11px;
+    }
+
+    .foot {
+        padding-top: 6px;
+    }
+
+    .go {
+        display: none;
+    }
+
+    /* card com descrição (diretor) vira linha: capa estreita à esquerda */
+    .row {
+        flex-direction: row;
+    }
+
+    .row .cover {
+        flex: none;
+        width: 84px;
+        aspect-ratio: auto;
+        border-bottom: 0;
+        border-right: 3px solid var(--line);
+    }
+
+    .row .body {
+        min-width: 0;
+        padding: 12px;
+    }
+
+    .row .blurb {
+        font-size: 15px;
+        -webkit-line-clamp: 2;
+    }
+}

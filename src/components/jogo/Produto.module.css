@@ -1,0 +1,281 @@
+.section {
+    padding: 28px 0 72px;
+}
+
+.inner {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+    gap: 48px;
+    align-items: start;
+}
+
+.gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.stage {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+}
+
+.stageWide {
+    aspect-ratio: 16 / 9;
+}
+
+.stageFrame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.bigPlay {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 12px 16px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 4px solid var(--line);
+    box-shadow: 6px 6px 0 var(--line);
+    cursor: pointer;
+}
+
+.bigPlay:hover {
+    background: var(--yellow);
+    color: var(--navy);
+}
+
+.bigIcon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    background: var(--red);
+    border: 4px solid var(--line);
+}
+
+.bigIcon svg {
+    width: 32px;
+    height: 32px;
+    color: var(--surface);
+}
+
+.bigText {
+    font-family: var(--font-pixel);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.stageImg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.caption {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    padding: 8px 10px;
+    background: var(--yellow);
+    color: var(--navy);
+    border: 3px solid var(--navy);
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.captionShort {
+    display: none;
+}
+
+.thumbs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.thumb {
+    display: block;
+    padding: 0;
+    border: 4px solid var(--line);
+    background: var(--surface2);
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.thumb {
+    position: relative;
+}
+
+.playBadge {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    transform: translate(-50%, -50%);
+    background: var(--red);
+    border: 3px solid var(--line);
+}
+
+.playBadge svg {
+    width: 16px;
+    height: 16px;
+    color: var(--surface);
+}
+
+.thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbOn {
+    border-color: var(--yellow);
+    box-shadow: 4px 4px 0 var(--line);
+}
+
+.buy {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.byline {
+    margin: 0;
+    color: var(--muted);
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.stars {
+    display: flex;
+    gap: 3px;
+}
+
+.platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.platBtn {
+    min-height: 48px;
+}
+
+.ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.whats {
+    align-self: flex-start;
+}
+
+.whatsShort {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .section {
+        padding: 12px 0 36px;
+    }
+
+    .inner {
+        gap: 18px;
+    }
+
+    .grid {
+        gap: 18px;
+    }
+
+    .gallery {
+        gap: 10px;
+    }
+
+    .caption {
+        right: 10px;
+        bottom: 10px;
+        padding: 5px 7px;
+        font-size: 8px;
+    }
+
+    .captionLong {
+        display: none;
+    }
+
+    .captionShort {
+        display: inline;
+    }
+
+    .thumbs {
+        gap: 8px;
+    }
+
+    .thumb {
+        min-height: 44px;
+    }
+
+    .buy {
+        gap: 16px;
+    }
+
+    .byline {
+        font-size: 16px;
+    }
+
+    .rating {
+        min-height: 44px;
+        gap: 8px;
+    }
+
+    .platBtn {
+        min-height: 44px;
+        box-shadow: 3px 3px 0 var(--line);
+    }
+
+    .ctas > * {
+        flex: 1 1 100%;
+    }
+
+    .whats {
+        align-self: stretch;
+    }
+
+    .whatsLong {
+        display: none;
+    }
+
+    .whatsShort {
+        display: inline;
+    }
+}
