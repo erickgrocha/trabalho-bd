@@ -1,0 +1,211 @@
+.section {
+    padding: 80px 0;
+}
+
+.inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+}
+
+.titleGap {
+    margin-bottom: 12px;
+}
+
+.lead {
+    margin: 0;
+    max-width: 560px;
+    color: var(--muted);
+}
+
+.leadShort {
+    display: none;
+}
+
+.carousel {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.scroller {
+    --carousel-gap: 24px;
+    padding: 4px 12px 16px 4px;
+    margin: 0 -12px 0 -4px;
+    scroll-padding-left: 4px;
+}
+
+.card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.card:hover {
+    color: var(--ink);
+}
+
+.cover {
+    position: relative;
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: hidden;
+    border-bottom: 4px solid var(--line);
+    background-image: conic-gradient(rgba(0, 0, 0, 0.14) 25%, transparent 0 50%, rgba(0, 0, 0, 0.14) 0 75%, transparent 0);
+    background-size: 16px 16px;
+}
+
+.toneOrange { background-color: var(--orange); }
+.toneRed { background-color: var(--red); }
+.toneBlue { background-color: var(--blue); }
+.toneGreen { background-color: var(--green); }
+.toneYellow { background-color: var(--yellow); }
+.toneSky { background-color: var(--hero); }
+
+.initials {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--navy);
+    color: #ffffff;
+    padding: 6px 8px;
+    font-family: var(--font-pixel);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.name {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.studio {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.more {
+    margin-top: 10px;
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    line-height: 1.5;
+    color: var(--link);
+}
+
+.dots {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+.dot {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 3px solid var(--line);
+    background: transparent;
+}
+
+.dotOn {
+    background: var(--yellow);
+}
+
+@media (max-width: 767px) {
+    .section {
+        padding: 40px 0 28px;
+    }
+
+    .inner {
+        gap: 0;
+    }
+
+    .titleGap {
+        margin-bottom: 8px;
+    }
+
+    .lead {
+        font-size: 16px;
+    }
+
+    .leadLong {
+        display: none;
+    }
+
+    .leadShort {
+        display: inline;
+    }
+
+    .arrows,
+    .dots {
+        display: none;
+    }
+
+    .carousel {
+        gap: 16px;
+        padding: 0;
+    }
+
+    .inner {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .scroller {
+        --carousel-gap: 12px;
+        padding: 4px 16px 14px;
+        margin: 0;
+        scroll-padding-left: 16px;
+    }
+
+    .cover {
+        height: 120px;
+        border-bottom-width: 3px;
+    }
+
+    .silhouette {
+        width: 100px;
+        height: 100px;
+    }
+
+    .initials {
+        top: 10px;
+        right: 10px;
+        padding: 5px 7px;
+        font-size: 10px;
+    }
+
+    .info {
+        padding: 10px;
+        gap: 2px;
+    }
+
+    .name {
+        font-size: 15px;
+        line-height: 1.25;
+    }
+
+    .studio {
+        font-size: 13px;
+    }
+
+    .more {
+        margin-top: 6px;
+        font-size: 8px;
+    }
+}
