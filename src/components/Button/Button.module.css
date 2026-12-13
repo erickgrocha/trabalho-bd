@@ -1,0 +1,54 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 18px;
+    font-family: var(--font-pixel);
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    border: 4px solid var(--line);
+    box-shadow: 4px 4px 0 var(--line);
+    cursor: pointer;
+    transition: transform 0.08s, box-shadow 0.08s;
+}
+
+.button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--line);
+}
+
+.button:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--line);
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 4px 4px 0 var(--line);
+}
+
+/* variantes: o texto mantém a cor no hover (sobrepõe a regra global de links) */
+.primary,
+.primary:hover   { background: var(--red);    color: #ffffff; }
+.secondary,
+.secondary:hover { background: var(--surface); color: var(--ink); }
+.accent,
+.accent:hover    { background: var(--yellow); color: var(--navy); }
+.info,
+.info:hover      { background: var(--blue);   color: #ffffff; }
+
+/* tamanhos */
+.sm { min-height: 44px; padding: 0 12px; }
+.md { padding: 0 18px; }
+
+.fullWidth { width: 100%; }
+
+@media (max-width: 640px) {
+    .md { padding: 0 16px; font-size: 10px; }
+}
