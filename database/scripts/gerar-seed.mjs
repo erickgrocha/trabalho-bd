@@ -23,7 +23,7 @@ const desc = (d) => (d ? num(d) : 'NULL'); // 0% de desconto vira NULL (sem prom
 const precoFinal = (preco, d) => Math.round(preco * (1 - (d || 0) / 100) * 100) / 100;
 const out = [];
 const w = (s = '') => out.push(s);
-const titulo = (t) => { w(); w('-- ' + '-'.repeat(69)); w('-- ' + t); w('-- ' + '-'.repeat(69)); };
+const titulo = () => { w(); };
 const plat = (slug) => platforms[slug].name;
 
 // Melhor oferta (menor preço final) de cada par jogo + plataforma
@@ -36,12 +36,6 @@ for (const o of offers) {
 }
 
 // ---------- cabeçalho ----------
-w('-- =====================================================================');
-w('-- Mayk Games — seed.sql');
-w('-- Dados de exemplo. Rode DEPOIS do schema.sql, no banco da loja.');
-w('-- Gerado a partir dos dados do front (src/data) por database/scripts/gerar-seed.mjs.');
-w('-- As ligações usam subconsultas por nome/slug, então não dependem dos ids.');
-w('-- =====================================================================');
 w('BEGIN;');
 
 // ---------- plataformas, estúdios, distribuidoras ----------
@@ -193,8 +187,7 @@ for (const [email, jogo] of avaliacoes) {
 }
 
 titulo('Pedidos de exemplo (Cliente Realiza Pedido). O total vem da view vw_pedido_total.');
-pedidos.forEach((p, i) => {
-  w(`-- pedido ${i + 1}: ${p.cliente} (${p.status})`);
+pedidos.forEach((p) => {
   w(`WITH ped AS (`);
   w(`    INSERT INTO pedido (data_pedido, status, cliente_id)`);
   w(`    SELECT ${q(p.data)}, ${q(p.status)}, id FROM cliente WHERE email = ${q(p.cliente)}`);

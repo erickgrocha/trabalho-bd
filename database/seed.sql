@@ -1,14 +1,5 @@
--- =====================================================================
--- Mayk Games — seed.sql
--- Dados de exemplo. Rode DEPOIS do schema.sql, no banco da loja.
--- Gerado a partir dos dados do front (src/data) por database/scripts/gerar-seed.mjs.
--- As ligações usam subconsultas por nome/slug, então não dependem dos ids.
--- =====================================================================
 BEGIN;
 
--- ---------------------------------------------------------------------
--- Plataformas
--- ---------------------------------------------------------------------
 INSERT INTO plataforma (nome) VALUES
     ('PlayStation 5'),
     ('PlayStation 4'),
@@ -18,9 +9,6 @@ INSERT INTO plataforma (nome) VALUES
     ('Nintendo Switch 2'),
     ('PC');
 
--- ---------------------------------------------------------------------
--- Estúdios
--- ---------------------------------------------------------------------
 INSERT INTO estudio (nome) VALUES
     ('FromSoftware'),
     ('Nintendo EPD'),
@@ -54,9 +42,6 @@ INSERT INTO estudio (nome) VALUES
     ('Respawn Entertainment'),
     ('genDESIGN');
 
--- ---------------------------------------------------------------------
--- Distribuidoras
--- ---------------------------------------------------------------------
 INSERT INTO distribuidora (nome) VALUES
     ('Bandai Namco'),
     ('Sony Interactive Entertainment'),
@@ -81,9 +66,6 @@ INSERT INTO distribuidora (nome) VALUES
     ('ConcernedApe'),
     ('Game Science');
 
--- ---------------------------------------------------------------------
--- Diretores (Estúdio Emprega Diretor)
--- ---------------------------------------------------------------------
 INSERT INTO diretor (nome, slug, foto, estudio_id)
 SELECT v.nome, v.slug, v.foto, e.id
 FROM (VALUES
@@ -134,9 +116,6 @@ FROM (VALUES
 ) AS v(nome, slug, foto, estudio)
 JOIN estudio e ON e.nome = v.estudio;
 
--- ---------------------------------------------------------------------
--- Jogos (Produto -> Jogo). Cada jogo cria a linha do pai e a do filho com o mesmo id.
--- ---------------------------------------------------------------------
 WITH p AS (INSERT INTO produto (nome, slug) VALUES ('Elden Ring', 'elden-ring') RETURNING id)
 INSERT INTO jogo (id, descricao, diretor_id, distribuidora_id)
 SELECT p.id, 'Explore as Terras Intermédias, um mundo aberto enorme cheio de castelos, cavernas e chefes inesquecíveis. Crie seu personagem, escolha seu estilo de luta e decida por onde começar a jornada.',
@@ -720,9 +699,6 @@ SELECT p.id, 'Corridas pelas estações do ano no Reino Unido, em um mundo abert
        (SELECT id FROM distribuidora WHERE nome = 'Xbox Game Studios')
 FROM p;
 
--- ---------------------------------------------------------------------
--- Jogo Disponível em Plataforma, com preço e desconto de cada par
--- ---------------------------------------------------------------------
 INSERT INTO jogo_plataforma (jogo_id, plataforma_id, preco, desconto)
 SELECT pr.id, pl.id, v.preco, v.desconto
 FROM (VALUES
@@ -1065,9 +1041,6 @@ FROM (VALUES
 JOIN produto pr    ON pr.slug = v.slug
 JOIN plataforma pl ON pl.nome = v.plataforma;
 
--- ---------------------------------------------------------------------
--- Mídias (entidade fraca: jogo + ordem). Trailer do YouTube primeiro, depois imagens.
--- ---------------------------------------------------------------------
 INSERT INTO midia (jogo_id, ordem, tipo, url)
 SELECT pr.id, v.ordem, v.tipo, v.url
 FROM (VALUES
@@ -1556,9 +1529,6 @@ FROM (VALUES
 ) AS v(slug, ordem, tipo, url)
 JOIN produto pr ON pr.slug = v.slug;
 
--- ---------------------------------------------------------------------
--- Consoles (Produto -> Console)
--- ---------------------------------------------------------------------
 WITH p AS (INSERT INTO produto (nome, slug) VALUES ('PlayStation 5', 'playstation-5') RETURNING id)
 INSERT INTO console (id, fabricante, tipo, geracao, imagem, preco, desconto, plataforma_id)
 SELECT p.id, 'Sony', 'Mesa', '9ª geração', 'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=600', 3499.90, NULL,
@@ -1610,9 +1580,6 @@ SELECT p.id, 'Valve', 'Portátil', 'PC portátil', 'https://images.unsplash.com/
        (SELECT id FROM plataforma WHERE nome = 'PC')
 FROM p;
 
--- ---------------------------------------------------------------------
--- Depoimentos (curados pela loja)
--- ---------------------------------------------------------------------
 INSERT INTO depoimento (nome, compra, nota, mensagem, foto) VALUES
     ('Shadow', 'Comprou Computador', 5, 'Não costumo recomendar nada. Mas o desempenho desse setup é aceitável. Considere isso um elogio.', '/img/fotos/Shadow.jpg'),
     ('Mario', 'Comprou Monitor 4k', 5, 'Mamma mia! Comprei meu novo monitor e agora consigo salvar a Princesa Peach em 4K! Finalmente, um power-up que vale a pena!', '/img/fotos/Mario 1.jpg'),
@@ -1621,17 +1588,11 @@ INSERT INTO depoimento (nome, compra, nota, mensagem, foto) VALUES
     ('Michael', 'Comprou SSD Nvme', 5, 'Agora que os arquivos abrem instantaneamente, consigo terminar meu trabalho em 5 minutos e passar o resto do dia ignorando o Toby.', '/img/fotos/MichaelScott.png'),
     ('Creed', 'Comprou Xbox Series X', 5, 'Comprei um Xbox. Paguei? Não lembro. O importante é que funciona.', '/img/fotos/CreedBratton.jpg');
 
--- ---------------------------------------------------------------------
--- Contatos de exemplo (formulário do rodapé)
--- ---------------------------------------------------------------------
 INSERT INTO contato (nome, comentario, data_envio, status) VALUES
     ('Paula Ribeiro', 'Vocês têm previsão de chegada do Switch 2?', '2026-11-10 14:32', 'respondida'),
     ('Rafael Costa', 'O Elden Ring de PS5 vem com a DLC?', '2026-11-18 09:05', 'pendente'),
     ('Juliana Alves', 'Fazem entrega para João Monlevade?', '2026-11-21 19:47', 'pendente');
 
--- ---------------------------------------------------------------------
--- Clientes de teste (CPFs fictícios; senha de todos: mayk1234)
--- ---------------------------------------------------------------------
 INSERT INTO cliente (nome, email, cpf, senha_hash, data_cadastro) VALUES
     ('Ana Souza', 'ana.souza@exemplo.com', '13579246828', '89bd6bbea7172208bfd5273826d01c43:7637b5c11e7b234e46488d200ef3482fb34cde2862710a17561bcd216d8dfa5145bc4022b7e01c5edad66ef98881aa78b67b40027390003a18d9f8846dffc7c1', '2026-09-02'),
     ('Bruno Lima', 'bruno.lima@exemplo.com', '24681357928', '4efc8586284a67775b7797fd53684b49:a6df8060147e063ddbf489c1877a1b32e7bd35f0de2a3a2849381ca56922082ab6e7b2862ffe313847bb54022ac741d8b7cd16ff4c38181a694b757768fabf6d', '2026-09-15'),
@@ -1639,10 +1600,6 @@ INSERT INTO cliente (nome, email, cpf, senha_hash, data_cadastro) VALUES
     ('Diego Rocha', 'diego.rocha@exemplo.com', '27182818205', '0007aa3c0809f49fa4e05959bbdb2780:a93f086e615181500db1b67398ea0200a6a65e0e55a679c86a310216674b7585be1398b4cf9a470b07f05fb20534fcb0575406f46a57af69d3dd214f5a4c764b', '2026-10-20'),
     ('Elisa Martins', 'elisa.martins@exemplo.com', '16180339805', '69bec3d7fded754bd78ef14dcb7e1ef9:41c382122f7dc5c468a9caadaca4c0718cafa6b050519efda07110d51e6cfe6b746f7eea99bba0f1e5bb38f0cde3bfd9cbff03967b699329034c8fb17247f82d', '2026-11-12');
 
--- ---------------------------------------------------------------------
--- Pedidos de exemplo (Cliente Realiza Pedido). O total vem da view vw_pedido_total.
--- ---------------------------------------------------------------------
--- pedido 1: ana.souza@exemplo.com (entregue)
 WITH ped AS (
     INSERT INTO pedido (data_pedido, status, cliente_id)
     SELECT '2026-09-05 10:12', 'entregue', id FROM cliente WHERE email = 'ana.souza@exemplo.com'
@@ -1655,7 +1612,6 @@ FROM ped, (VALUES
 ) AS v(slug, plataforma, qtd, valor)
 JOIN produto pr ON pr.slug = v.slug
 LEFT JOIN plataforma pl ON pl.nome = v.plataforma;
--- pedido 2: ana.souza@exemplo.com (pendente)
 WITH ped AS (
     INSERT INTO pedido (data_pedido, status, cliente_id)
     SELECT '2026-11-15 21:40', 'pendente', id FROM cliente WHERE email = 'ana.souza@exemplo.com'
@@ -1667,7 +1623,6 @@ FROM ped, (VALUES
 ) AS v(slug, plataforma, qtd, valor)
 JOIN produto pr ON pr.slug = v.slug
 LEFT JOIN plataforma pl ON pl.nome = v.plataforma;
--- pedido 3: bruno.lima@exemplo.com (entregue)
 WITH ped AS (
     INSERT INTO pedido (data_pedido, status, cliente_id)
     SELECT '2026-09-20 16:03', 'entregue', id FROM cliente WHERE email = 'bruno.lima@exemplo.com'
@@ -1681,7 +1636,6 @@ FROM ped, (VALUES
 ) AS v(slug, plataforma, qtd, valor)
 JOIN produto pr ON pr.slug = v.slug
 LEFT JOIN plataforma pl ON pl.nome = v.plataforma;
--- pedido 4: carla.mendes@exemplo.com (confirmado)
 WITH ped AS (
     INSERT INTO pedido (data_pedido, status, cliente_id)
     SELECT '2026-10-03 08:55', 'confirmado', id FROM cliente WHERE email = 'carla.mendes@exemplo.com'
@@ -1694,7 +1648,6 @@ FROM ped, (VALUES
 ) AS v(slug, plataforma, qtd, valor)
 JOIN produto pr ON pr.slug = v.slug
 LEFT JOIN plataforma pl ON pl.nome = v.plataforma;
--- pedido 5: carla.mendes@exemplo.com (cancelado)
 WITH ped AS (
     INSERT INTO pedido (data_pedido, status, cliente_id)
     SELECT '2026-10-28 13:20', 'cancelado', id FROM cliente WHERE email = 'carla.mendes@exemplo.com'
@@ -1706,7 +1659,6 @@ FROM ped, (VALUES
 ) AS v(slug, plataforma, qtd, valor)
 JOIN produto pr ON pr.slug = v.slug
 LEFT JOIN plataforma pl ON pl.nome = v.plataforma;
--- pedido 6: diego.rocha@exemplo.com (entregue)
 WITH ped AS (
     INSERT INTO pedido (data_pedido, status, cliente_id)
     SELECT '2026-10-22 19:30', 'entregue', id FROM cliente WHERE email = 'diego.rocha@exemplo.com'
@@ -1721,9 +1673,6 @@ FROM ped, (VALUES
 JOIN produto pr ON pr.slug = v.slug
 LEFT JOIN plataforma pl ON pl.nome = v.plataforma;
 
--- ---------------------------------------------------------------------
--- Avaliações (Cliente Escreve, Jogo Recebe)
--- ---------------------------------------------------------------------
 INSERT INTO avaliacao (nota, comentario, data_avaliacao, cliente_id, jogo_id)
 SELECT v.nota, v.comentario, v.data::timestamp, c.id, pr.id
 FROM (VALUES
