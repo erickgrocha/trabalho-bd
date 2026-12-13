@@ -1,8 +1,13 @@
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { MouseEvent } from "react";
+import { useNavigate } from "react-router-dom";
+import { api } from "../../api";
+import type { RegisteredPlatforms } from "../../data/platforms";
 import { Button } from "../Button/Button";
-import { formatPrice } from "../detalhe/dados";
+import { useSessao } from "../Cadastro/useSessao";
+import { formatPrice, platformName } from "../detalhe/dados";
 import { QUANTIDADE_MAXIMA, useCarrinho } from "./useCarrinho";
+import type { LinhaCarrinho } from "./useCarrinho";
 import styles from "./CarrinhoDrawer.module.css";
 
 type Props = {
@@ -12,6 +17,18 @@ type Props = {
 
 function reais(centavos: number): string {
     return formatPrice(centavos / 100);
+}
+
+// Converte o id guardado no carrinho no item que a API de pedidos espera.
+// jogo:<slug>:<plataforma>:<loja> → { slug, plataforma, quantidade }
+// console:<slug>                  → { slug, quantidade }
+// A plataforma vai pelo nome usado no banco ("PlayStation 5"), não pelo slug ("ps5").
+function itemDoPedido(linha: LinhaCarrinho) {
+    const [tipo, slug, plataforma] = linha.id.split(":");
+    if (tipo === "jogo") {
+        return { slug, plataforma: platformName(plataforma as RegisteredPlatforms), quantidade: linha.quantidade };
+    }
+    return { slug, quantidade: linha.quantidade };
 }
 
 function CloseIcon() {
@@ -35,6 +52,10 @@ export function CarrinhoDrawer({ open, onClose }: Props) {
     const inicioCliqueRef = useRef<EventTarget | null>(null);
     const idBase = useId();
     const { linhas, totalItens, totalCentavos, remover, alterarQuantidade, limpar } = useCarrinho();
+    const { cliente, abrirConta } = useSessao();
+    const navigate = useNavigate();
+    const [enviando, setEnviando] = useState(false);
+    const [erro, setErro] = useState<string | null>(null);
 
     // Sincroniza a prop "open" com o <dialog>.
     useEffect(() => {
@@ -75,8 +96,35 @@ export function CarrinhoDrawer({ open, onClose }: Props) {
         tituloRef.current?.focus();
     }
 
+    async function finalizarCompra() {
+        if (linhas.length === 0 || enviando) return;
+        setErro(null);
+
+        // Sem sessão não existe cliente_id: leva a pessoa para entrar ou criar conta.
+        if (!cliente) {
+            fechar();
+            abrirConta();
+            return;
+        }
+
+        setEnviando(true);
+        try {
+            // O preço não é enviado: o servidor consulta o banco e congela o valor do item.
+            await api("/pedidos", {
+                metodo: "POST",
+                corpo: { cliente_id: cliente.id, itens: linhas.map(itemDoPedido) },
+            });
+            limpar();
+            fechar();
+            navigate("/minha-conta");
+        } catch (err) {
+            setErro(err instanceof Error ? err.message : "Não foi possível finalizar a compra.");
+        } finally {
+            setEnviando(false);
+        }
+    }
+
     const tituloId = `${idBase}-titulo`;
-    const avisoId = `${idBase}-aviso`;
 
     return (
         <dialog
@@ -177,13 +225,22 @@ export function CarrinhoDrawer({ open, onClose }: Props) {
                         <span>Total</span>
                         <strong className={styles.totalValor}>{reais(totalCentavos)}</strong>
                     </div>
-                    {/* Desativado de propósito: a finalização entra quando houver servidor. */}
-                    <Button variant="primary" fullWidth disabled aria-describedby={avisoId}>
-                        Finalizar compra
+                    <Button
+                        variant="primary"
+                        fullWidth
+                        onClick={finalizarCompra}
+                        disabled={enviando || linhas.length === 0}
+                    >
+                        {enviando ? "Finalizando..." : "Finalizar compra"}
                     </Button>
-                    <p id={avisoId} className={styles.aviso}>
-                        A finalização da compra será ligada ao servidor em breve.
-                    </p>
+                    {erro && (
+                        <p className={styles.erro} role="alert">
+                            {erro}
+                        </p>
+                    )}
+                    {!cliente && linhas.length > 0 && !erro && (
+                        <p className={styles.aviso}>Entre na sua conta para finalizar a compra.</p>
+                    )}
                     {linhas.length > 0 && (
                         <button type="button" className={styles.remover} onClick={handleLimpar}>
                             Esvaziar carrinho

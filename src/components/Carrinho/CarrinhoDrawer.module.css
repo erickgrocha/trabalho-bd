@@ -200,6 +200,13 @@
     text-align: center;
 }
 
+.erro {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--red);
+    text-align: center;
+}
+
 .rodape .remover {
     align-self: center;
 }
