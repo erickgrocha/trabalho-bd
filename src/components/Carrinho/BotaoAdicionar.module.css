@@ -1,0 +1,26 @@
+/* Acima do ::after do link do card (z-index 1), para receber o clique sozinho. */
+.acao {
+    position: relative;
+    z-index: 2;
+    margin-top: 10px;
+}
+
+/* Página de detalhe: o wrapper ocupa o lugar que o botão "Comprar agora" ocupava
+   na fileira de CTAs (.cta tinha flex: 1 1 200px). Sem as regras compactas abaixo. */
+.destaque {
+    flex: 1 1 200px;
+    display: flex;
+}
+
+/* Cards ficam em 2 colunas no celular: botão mais compacto */
+@media (max-width: 767px) {
+    .acao {
+        margin-top: 6px;
+    }
+
+    .acao button {
+        gap: 6px;
+        padding: 0 8px;
+        font-size: 9px;
+    }
+}
