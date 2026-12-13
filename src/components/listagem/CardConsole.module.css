@@ -1,0 +1,118 @@
+.card {
+    position: relative; /* referência para o ::after do link */
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.card:hover {
+    color: var(--ink);
+}
+
+/* Link do nome: mesma aparência do texto de antes; o ::after cobre o card todo */
+.link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.link:hover {
+    color: inherit;
+}
+
+.link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+/* O contorno de foco aparece em volta do card, como quando o card era o link */
+.link:focus-visible {
+    outline: none;
+}
+
+.link:focus-visible::after {
+    outline: 3px dashed var(--yellow);
+    outline-offset: 3px;
+}
+
+.cover {
+    position: relative;
+    height: 190px;
+    overflow: hidden;
+    background-color: var(--surface2);
+    border-bottom: 4px solid var(--line);
+}
+
+.body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+}
+
+.name {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.desc {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.price {
+    font-family: var(--font-pixel);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--red);
+}
+
+.go {
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    line-height: 1.5;
+    color: var(--link);
+}
+
+@media (max-width: 767px) {
+    .cover {
+        height: 104px;
+        border-bottom-width: 3px;
+    }
+
+    .body {
+        padding: 10px;
+        gap: 3px;
+    }
+
+    .name {
+        font-size: 16px;
+    }
+
+    .desc {
+        font-size: 13px;
+        line-height: 1.3;
+    }
+
+    .price {
+        font-size: 10px;
+    }
+
+    .go {
+        display: none;
+    }
+}
